@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somewhere Only We Know</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #f9e6ef;
+  color: #96677e;
+}
+
+.game {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #f8dce9, #e6ddfa, #dcecf8);
+}
+
+.scene {
+  width: 100%;
+  max-width: 430px;
+  min-height: 650px;
+  border: 5px solid #fff4f8;
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 35px 20px;
+  background: linear-gradient(#e9dcf9, #f9e5ed 65%, #dcebdc);
+  box-shadow: 0 15px 40px #bd94ad55;
+}
+
+.stars {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  font-size: 23px;
+  letter-spacing: 18px;
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.moon {
+  font-size: 65px;
+  margin-top: 40px;
+  animation: float 3s infinite ease-in-out;
+}
+
+h1 {
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: normal;
+  margin: 20px 0;
+}
+
+h2 {
+  font-weight: normal;
+  font-size: 28px;
+}
+
+.subtitle {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 25px;
+}
+
+.description {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 270px;
+  margin: 20px auto;
+}
+
+button {
+  background: #c78da9;
+  color: white;
+  border: 2px solid #fff0f6;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font-size: 14px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover { transform: scale(1.08); }
+
+.cat {
+  font-size: 85px;
+  margin: 30px auto;
+  display: inline-block;
+  position: relative;
+  animation: float 3s infinite ease-in-out;
+  filter: drop-shadow(0 8px 5px #b58da555);
+}
+
+.cat::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: -15px;
+  font-size: 27px;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: #d3e6cf;
+  border-radius: 50% 50% 0 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.flowers {
+  position: absolute;
+  bottom: 65px;
+  width: 100%;
+  left: 0;
+  font-size: 27px;
+  letter-spacing: 8px;
+  pointer-events: none;
+}
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.screen.active {
+  display: block;
+  animation: appear .7s ease;
+}
+
+.flower-grid, .envelopes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 35px 0;
+}
+
+.flower-grid button {
+  background: #fff6f8;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  font-size: 35px;
+  padding: 0;
+  box-shadow: 0 5px 15px #e6cbd7;
+}
+
+.envelopes button {
+  background: #fff6f8;
+  border-radius: 20px;
+  padding: 15px;
+  font-size: 38px;
+  box-shadow: 0 5px 15px #e6cbd7;
+}
+
+.message {
+  background: #fff8fa;
+  border-radius: 20px;
+  padding: 22px;
+  min-height: 65px;
+  line-height: 1.7;
+  margin: 20px auto;
+  max-width: 330px;
+  box-shadow: 0 5px 15px #e6cbd7;
+}
+
+.hidden { display: none !important; }
+
+.signature {
+  font-family: Georgia, serif;
+  font-style: italic;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+<div class="game">
+  <div class="scene">
+    <div class="stars">✦　 ˚　 ✧　˚　✦</div>
+
+    <section id="welcome" class="screen active">
+      <div class="moon">🌙</div>
+      <p class="subtitle">МАЛЕНЬКИЙ МИР ДЛЯ ТЕБЯ</p>
+      <h1>Somewhere<br>Only We Know</h1>
+      <p class="description">небольшое приключение, сделанное с любовью для тебя, котик.</p>
+      <div class="cat">🐱</div>
+      <p class="description">Привет, Алина! Я ждал тебя. ♡</p>
+      <button onclick="startGame()">Вход в наш мирок ♡</button>
+      <div class="flowers">🌷 ✿ 🌸</div>
+    </section>
+
+    <section id="garden" class="screen">
+      <p class="subtitle">ГЛАВА ПЕРВАЯ</p>
+      <h2>Garden of memories</h2>
+      <p>Каждый цветочек хранит свой маленький секрет...</p>
+      <div class="cat">🐱</div>
+      <div class="flower-grid">
+        <button onclick="openFlower(0)">🌷</button>
+        <button onclick="openFlower(1)">🌸</button>
+        <button onclick="openFlower(2)">🌼</button>
+        <button onclick="openFlower(3)">🌺</button>
+      </div>
+      <div id="flowerMessage" class="message">Возьми цветочек ♡</div>
+      <button id="nextButton" class="hidden" onclick="showLetters()">Дальшеее ♡</button>
+    </section>
+
+    <section id="letters" class="screen">
+      <p class="subtitle">ГЛАВА ВТОРАЯ</p>
+      <h2>Secret letters</h2>
+      <p>Есть несколько мелочей, которые я хочу, чтобы ты знала.</p>
+      <div class="cat">🐱</div>
+      <div class="envelopes">
+        <button onclick="openLetter(0)">💌</button>
+        <button onclick="openLetter(1)">💌</button>
+        <button onclick="openLetter(2)">💌</button>
+      </div>
+      <div id="letterMessage" class="message">Выбери конвертик ♡</div>
+      <button onclick="showFinal()">И последнее ♡</button>
+    </section>
+
+    <section id="final" class="screen">
+      <div class="moon">✨</div>
+      <p class="subtitle">НАША МИНИ ВСЕЛЕННАЯ</p>
+      <h1>Я рада<br>что это ты.</h1>
+      <p class="description">Где-то в этой большой вселенной, я правда рада, что нашла тебя.</p>
+      <div class="cat">🐱</div>
+      <p class="signature">сделано с очень сильной любовью.</p>
+    </section>
+
+    <div class="ground"></div>
+    <div class="flowers">🌷　🌼　🌸　🌷</div>
+  </div>
+</div>
+
+<script>
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startGame() { showScreen('garden'); }
+
+const flowerMessages = [
+  "возможно я не вижу тебя каждый день, но я люблю тебя каждый день.♡",
+  "ты — моя самая прекрасная случайность.",
+  "я люблю наши маленькие моменты вместе.",
+  "если бы у меня была возможность прожить любую минуту жизни снова, я бы выбрала каждую, в которой ты рядом. 🌷"
+];
+
+const openedFlowers = new Set();
+
+function openFlower(index) {
+  document.getElementById('flowerMessage').textContent = flowerMessages[index];
+  openedFlowers.add(index);
+  if (openedFlowers.size === 4) {
+    document.getElementById('nextButton').classList.remove('hidden');
+  }
+}
+
+function showLetters() { showScreen('letters'); }
+
+const letterMessages = [
+  "всё самое хорошее в моей жизни теперь так или иначе связано с тобой 💗",
+  "мне нравится узнавать тебя каждый день. даже самые маленькие детали.",
+  "когда ты рядом, возникает странное ощущение, что всё будет хорошо. ♡"
+];
+
+function openLetter(index) {
+  document.getElementById('letterMessage').textContent = letterMessages[index];
+}
+
+function showFinal() { showScreen('final'); }
+</script>
+</body>
+</html>
