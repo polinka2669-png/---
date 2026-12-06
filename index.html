@@ -3,17 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce9">
 <title>Somewhere Only We Know</title>
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   font-family: Georgia, serif;
   background: #f9e6ef;
   color: #96677e;
 }
-
 .game {
   min-height: 100vh;
   display: flex;
@@ -22,8 +21,8 @@ body {
   padding: 20px;
   overflow: hidden;
   background: linear-gradient(160deg, #f8dce9, #e6ddfa, #dcecf8);
+  position: relative;
 }
-
 .scene {
   width: 100%;
   max-width: 430px;
@@ -37,7 +36,6 @@ body {
   background: linear-gradient(#e9dcf9, #f9e5ed 65%, #dcebdc);
   box-shadow: 0 15px 40px #bd94ad55;
 }
-
 .stars {
   position: absolute;
   top: 20px;
@@ -47,47 +45,53 @@ body {
   letter-spacing: 18px;
   animation: twinkle 2s infinite alternate;
   pointer-events: none;
+  z-index: 4;
 }
-
-@keyframes twinkle {
-  from { opacity: .4; }
-  to { opacity: 1; }
-}
-
-@keyframes float {
-  50% { transform: translateY(-12px); }
-}
-
+@keyframes twinkle { from { opacity: .4; } to { opacity: 1; } }
+@keyframes float { 50% { transform: translateY(-12px); } }
 @keyframes appear {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
+@keyframes petalFall {
+  0% { transform: translate3d(0,-10vh,0) rotate(0deg); opacity: 0; }
+  10% { opacity: .85; }
+  90% { opacity: .75; }
+  100% { transform: translate3d(var(--drift),110vh,0) rotate(540deg); opacity: 0; }
+}
+@keyframes heartPop {
+  0% { transform: translate(-50%,0) scale(.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--side)), -95px) scale(1.25); opacity: 0; }
+}
+@keyframes sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes envelopeBounce {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+@keyframes catWiggle {
+  0%,100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-8px) rotate(-8deg); }
+  75% { transform: translateY(-8px) rotate(8deg); }
+}
 .moon {
   font-size: 65px;
   margin-top: 40px;
   animation: float 3s infinite ease-in-out;
 }
-
 h1 {
   font-size: 42px;
   line-height: 1.2;
   font-weight: normal;
   margin: 20px 0;
 }
-
-h2 {
-  font-weight: normal;
-  font-size: 28px;
-}
-
+h2 { font-weight: normal; font-size: 28px; }
 .subtitle {
   font-family: Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 4px;
   margin-top: 25px;
 }
-
 .description {
   font-family: Arial, sans-serif;
   font-size: 14px;
@@ -95,7 +99,6 @@ h2 {
   max-width: 270px;
   margin: 20px auto;
 }
-
 button {
   background: #c78da9;
   color: white;
@@ -105,11 +108,11 @@ button {
   font-size: 14px;
   margin-top: 20px;
   cursor: pointer;
-  transition: .3s;
+  transition: transform .3s, box-shadow .3s;
+  font-family: inherit;
 }
-
-button:hover { transform: scale(1.08); }
-
+button:hover { transform: scale(1.06); box-shadow: 0 5px 16px #bd94ad66; }
+button:active { transform: scale(.96); }
 .cat {
   font-size: 85px;
   margin: 30px auto;
@@ -117,16 +120,24 @@ button:hover { transform: scale(1.08); }
   position: relative;
   animation: float 3s infinite ease-in-out;
   filter: drop-shadow(0 8px 5px #b58da555);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-
-.cat::after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  right: -15px;
-  font-size: 27px;
+.cat.wiggle { animation: catWiggle .55s ease; }
+.cat-secret {
+  display: none;
+  max-width: 280px;
+  margin: -18px auto 18px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #fff8fa;
+  box-shadow: 0 5px 15px #e6cbd7;
+  font-size: 14px;
+  line-height: 1.5;
+  animation: appear .35s ease;
 }
-
+.cat-secret.show { display: block; }
 .ground {
   position: absolute;
   bottom: 0;
@@ -138,7 +149,6 @@ button:hover { transform: scale(1.08); }
   z-index: 0;
   pointer-events: none;
 }
-
 .flowers {
   position: absolute;
   bottom: 65px;
@@ -148,26 +158,17 @@ button:hover { transform: scale(1.08); }
   letter-spacing: 8px;
   pointer-events: none;
 }
-
-.screen {
-  display: none;
-  position: relative;
-  z-index: 2;
-}
-
-.screen.active {
-  display: block;
-  animation: appear .7s ease;
-}
-
+.screen { display: none; position: relative; z-index: 2; }
+.screen.active { display: block; animation: appear .7s ease; }
 .flower-grid, .envelopes {
-  display: flex;
+
+
+lay: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 18px;
   margin: 35px 0;
 }
-
 .flower-grid button {
   background: #fff6f8;
   border-radius: 50%;
@@ -176,16 +177,21 @@ button:hover { transform: scale(1.08); }
   font-size: 35px;
   padding: 0;
   box-shadow: 0 5px 15px #e6cbd7;
+  animation: sway 2.8s ease-in-out infinite;
 }
-
+.flower-grid button:nth-child(2) { animation-delay: -.6s; }
+.flower-grid button:nth-child(3) { animation-delay: -1.2s; }
+.flower-grid button:nth-child(4) { animation-delay: -1.8s; }
 .envelopes button {
   background: #fff6f8;
   border-radius: 20px;
   padding: 15px;
   font-size: 38px;
   box-shadow: 0 5px 15px #e6cbd7;
+  animation: envelopeBounce 2s ease-in-out infinite;
 }
-
+.envelopes button:nth-child(2) { animation-delay: -.7s; }
+.envelopes button:nth-child(3) { animation-delay: -1.4s; }
 .message {
   background: #fff8fa;
   border-radius: 20px;
@@ -196,13 +202,38 @@ button:hover { transform: scale(1.08); }
   max-width: 330px;
   box-shadow: 0 5px 15px #e6cbd7;
 }
-
 .hidden { display: none !important; }
-
 .signature {
   font-family: Georgia, serif;
   font-style: italic;
   margin-top: 40px;
+}
+.petal {
+  position: fixed;
+  z-index: 10;
+  top: -30px;
+  left: var(--left);
+  font-size: var(--size);
+  pointer-events: none;
+  animation: petalFall var(--duration) linear forwards;
+  opacity: 0;
+}
+.heart {
+  position: fixed;
+  z-index: 30;
+  left: var(--x);
+  top: var(--y);
+  font-size: 20px;
+  pointer-events: none;
+  animation: heartPop .9s ease-out forwards;
+}
+max-width: 480px {
+  .game { padding: 8px; }
+  .scene { min-height: 630px; padding: 32px 16px; }
+  h1 { font-size: 36px; }
+}
+prefers-reduced-motion: reduce {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 </style>
 </head>
@@ -214,9 +245,11 @@ button:hover { transform: scale(1.08); }
     <section id="welcome" class="screen active">
       <div class="moon">🌙</div>
       <p class="subtitle">МАЛЕНЬКИЙ МИР ДЛЯ ТЕБЯ</p>
-      <h1>Somewhere<br>Only We Know</h1>
+      <h1>Somewhere
+Only We Know</h1>
       <p class="description">небольшое приключение, сделанное с любовью для тебя, котик.</p>
-      <div class="cat">🐱</div>
+      <div class="cat" onclick="catSurprise(this)">🐱</div>
+      <div class="cat-secret">ты — моё любимое маленькое чудо. ♡</div>
       <p class="description">Привет, Алина! Я ждал тебя. ♡</p>
       <button onclick="startGame()">Вход в наш мирок ♡</button>
       <div class="flowers">🌷 ✿ 🌸</div>
@@ -226,12 +259,13 @@ button:hover { transform: scale(1.08); }
       <p class="subtitle">ГЛАВА ПЕРВАЯ</p>
       <h2>Garden of memories</h2>
       <p>Каждый цветочек хранит свой маленький секрет...</p>
-      <div class="cat">🐱</div>
+      <div class="cat" onclick="catSurprise(this)">🐱</div>
+      <div class="cat-secret">ты — моё любимое маленькое чудо. ♡</div>
       <div class="flower-grid">
-        <button onclick="openFlower(0)">🌷</button>
-        <button onclick="openFlower(1)">🌸</button>
-        <button onclick="openFlower(2)">🌼</button>
-        <button onclick="openFlower(3)">🌺</button>
+        <button onclick="openFlower(0); hearts(event)">🌷</button>
+        <button onclick="openFlower(1); hearts(event)">🌸</button>
+        <button onclick="openFlower(2); hearts(event)">🌼</button>
+        <button onclick="openFlower(3); hearts(event)">🌺</button>
       </div>
       <div id="flowerMessage" class="message">Возьми цветочек ♡</div>
       <button id="nextButton" class="hidden" onclick="showLetters()">Дальшеее ♡</button>
@@ -241,11 +275,12 @@ button:hover { transform: scale(1.08); }
       <p class="subtitle">ГЛАВА ВТОРАЯ</p>
       <h2>Secret letters</h2>
       <p>Есть несколько мелочей, которые я хочу, чтобы ты знала.</p>
-      <div class="cat">🐱</div>
+      <div class="cat" onclick="catSurprise(this)">🐱</div>
+      <div class="cat-secret">ты — моё любимое маленькое чудо. ♡</div>
       <div class="envelopes">
-        <button onclick="openLetter(0)">💌</button>
-        <button onclick="openLetter(1)">💌</button>
-        <button onclick="openLetter(2)">💌</button>
+        <button onclick="openLetter(0); hearts(event)">💌</button>
+        <button onclick="openLetter(1); hearts(event)">💌</button>
+        <button onclick="openLetter(2); hearts(event)">💌</button>
       </div>
       <div id="letterMessage" class="message">Выбери конвертик ♡</div>
       <button onclick="showFinal()">И последнее ♡</button>
@@ -254,9 +289,14 @@ button:hover { transform: scale(1.08); }
     <section id="final" class="screen">
       <div class="moon">✨</div>
       <p class="subtitle">НАША МИНИ ВСЕЛЕННАЯ</p>
-      <h1>Я рада<br>что это ты.</h1>
+      <h1>Я рада
+что это ты
+
+
+.</h1>
       <p class="description">Где-то в этой большой вселенной, я правда рада, что нашла тебя.</p>
-      <div class="cat">🐱</div>
+      <div class="cat" onclick="catSurprise(this)">🐱</div>
+      <div class="cat-secret">и если бы мне снова пришлось выбирать, я бы снова выбрала тебя. ♡</div>
       <p class="signature">сделано с очень сильной любовью.</p>
     </section>
 
@@ -270,18 +310,17 @@ function showScreen(id) {
   document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
-
-function startGame() { showScreen('garden'); }
-
+function startGame() {
+  showScreen('garden');
+  heartsAt(window.innerWidth / 2, window.innerHeight * .65);
+}
 const flowerMessages = [
   "возможно я не вижу тебя каждый день, но я люблю тебя каждый день.♡",
   "ты — моя самая прекрасная случайность.",
   "я люблю наши маленькие моменты вместе.",
   "если бы у меня была возможность прожить любую минуту жизни снова, я бы выбрала каждую, в которой ты рядом. 🌷"
 ];
-
 const openedFlowers = new Set();
-
 function openFlower(index) {
   document.getElementById('flowerMessage').textContent = flowerMessages[index];
   openedFlowers.add(index);
@@ -289,20 +328,61 @@ function openFlower(index) {
     document.getElementById('nextButton').classList.remove('hidden');
   }
 }
-
 function showLetters() { showScreen('letters'); }
-
 const letterMessages = [
   "всё самое хорошее в моей жизни теперь так или иначе связано с тобой 💗",
   "мне нравится узнавать тебя каждый день. даже самые маленькие детали.",
   "когда ты рядом, возникает странное ощущение, что всё будет хорошо. ♡"
 ];
-
 function openLetter(index) {
   document.getElementById('letterMessage').textContent = letterMessages[index];
 }
-
-function showFinal() { showScreen('final'); }
+function showFinal() {
+  showScreen('final');
+  heartsAt(window.innerWidth / 2, window.innerHeight * .58);
+}
+function catSurprise(cat) {
+  cat.classList.remove('wiggle');
+  void cat.offsetWidth;
+  cat.classList.add('wiggle');
+  const secret = cat.nextElementSibling;
+  if (secret && secret.classList.contains('cat-secret')) secret.classList.toggle('show');
+  const box = cat.getBoundingClientRect();
+  heartsAt(box.left + box.width / 2, box.top + 20);
+}
+function hearts(event) {
+  heartsAt(event.clientX || window.innerWidth / 2, event.clientY || window.innerHeight / 2);
+}
+function heartsAt(x, y) {
+  for (let i = 0; i < 5; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'heart';
+    heart.textContent = ['♡', '💗', '💕'][i % 3];
+    heart.style.setProperty('--x', x + 'px');
+    heart.style.setProperty('--y', y + 'px');
+    heart.style.setProperty('--side', ((i - 2) * 22) + 'px');
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  }
+}
+function makePetal() {
+  const petal = document.createElement('span');
+  petal.className = 'petal';
+  petal.textContent = ['🌸', '🌷', '✿', '♡'][Math.floor(Math.random() * 4)];
+  petal.style.setProperty('--left', Math.random() * 100 + 'vw');
+  petal.style.setProperty('--size', (12 + Math.random() * 12) + 'px');
+  petal.style.setProperty('--duration', (9 + Math.random() * 8) + 's');
+  petal.style.setProperty('--drift', (Math.random() * 140 - 70) + 'px');
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 18000);
+}
+setInterval(makePetal, 1100);
 </script>
 </body>
 </html>
+
+
+
+
+
+
